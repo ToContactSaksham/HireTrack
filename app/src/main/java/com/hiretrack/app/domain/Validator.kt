@@ -1,6 +1,6 @@
 package com.hiretrack.app.domain
 
-enum class FieldError { REQUIRED, INVALID_EMAIL, INVALID_URL }
+enum class FieldError { REQUIRED, INVALID_EMAIL, INVALID_URL, WEAK_PASSWORD, MISMATCH }
 
 data class FormErrors(
     val company: FieldError? = null,

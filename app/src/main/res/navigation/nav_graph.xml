@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/nav_graph" app:startDestination="@id/dashboardFragment">
-    <fragment android:id="@+id/dashboardFragment" android:name="com.hiretrack.app.ui.dashboard.DashboardFragment" android:label="@string/title_dashboard" tools:layout="@layout/fragment_dashboard"></fragment>
-    <fragment android:id="@+id/applicationsFragment" android:name="com.hiretrack.app.ui.applications.ApplicationsFragment" android:label="@string/title_applications" tools:layout="@layout/fragment_applications">
-        <action android:id="@+id/action_applications_to_detail" app:destination="@id/detailFragment" />
+    <fragment android:id="@+id/dashboardFragment" android:name="com.hiretrack.app.ui.dashboard.DashboardFragment" android:label="@string/title_dashboard" tools:layout="@layout/fragment_dashboard">
+        <action android:id="@+id/action_dashboard_to_insights" app:destination="@id/insightsFragment" />
     </fragment>
+    <fragment android:id="@+id/applicationsFragment" android:name="com.hiretrack.app.ui.applications.ApplicationsFragment" android:label="@string/title_applications" tools:layout="@layout/fragment_applications"></fragment>
     <fragment android:id="@+id/detailFragment" android:name="com.hiretrack.app.ui.detail.DetailFragment" android:label="@string/title_detail" tools:layout="@layout/fragment_detail">
         <argument android:name="applicationId" app:argType="long" />
     </fragment>
     <fragment android:id="@+id/jobsFragment" android:name="com.hiretrack.app.ui.jobs.JobsFragment" android:label="@string/title_jobs" tools:layout="@layout/fragment_jobs"></fragment>
     <fragment android:id="@+id/accountFragment" android:name="com.hiretrack.app.ui.account.AccountFragment" android:label="@string/title_account" tools:layout="@layout/fragment_account"></fragment>
+    <fragment android:id="@+id/prepFragment" android:name="com.hiretrack.app.ui.prep.PrepFragment" android:label="@string/title_prep" tools:layout="@layout/fragment_prep"></fragment>
+    <fragment android:id="@+id/settingsFragment" android:name="com.hiretrack.app.ui.settings.SettingsFragment" android:label="@string/title_settings" tools:layout="@layout/fragment_settings">
+        <action android:id="@+id/action_settings_to_account" app:destination="@id/accountFragment" app:enterAnim="@anim/slide_in" app:exitAnim="@anim/slide_out" app:popEnterAnim="@anim/pop_in" app:popExitAnim="@anim/pop_out" />
+    </fragment>
+    <fragment android:id="@+id/insightsFragment" android:name="com.hiretrack.app.ui.insights.InsightsFragment" android:label="@string/title_insights" tools:layout="@layout/fragment_insights" />
+    <fragment android:id="@+id/profileFragment" android:name="com.hiretrack.app.ui.profile.ProfileFragment" android:label="@string/title_profile" tools:layout="@layout/fragment_profile">
+        <action android:id="@+id/action_profile_to_settings" app:destination="@id/settingsFragment" />
+    </fragment>
+    <action android:id="@+id/action_global_detail" app:destination="@id/detailFragment" app:enterAnim="@anim/slide_in" app:exitAnim="@anim/slide_out" app:popEnterAnim="@anim/pop_in" app:popExitAnim="@anim/pop_out" />
 </navigation>

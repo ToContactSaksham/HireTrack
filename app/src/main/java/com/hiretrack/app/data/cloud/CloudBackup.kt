@@ -57,7 +57,10 @@ class CloudBackup(context: Context) {
         "notes" to notes,
         "status" to status.name,
         "updatedAt" to updatedAt,
-        "remoteSlug" to remoteSlug
+        "remoteSlug" to remoteSlug,
+        "appliedAt" to appliedAt,
+        "interviewAt" to interviewAt,
+        "favorite" to favorite
     )
 
     private fun DocumentSnapshot.toApplication(): JobApplication? {
@@ -72,7 +75,10 @@ class CloudBackup(context: Context) {
             status = ApplicationStatus.entries.firstOrNull { it.name == getString("status") }
                 ?: ApplicationStatus.SAVED,
             updatedAt = getLong("updatedAt") ?: 0L,
-            remoteSlug = getString("remoteSlug")
+            remoteSlug = getString("remoteSlug"),
+            appliedAt = getLong("appliedAt"),
+            interviewAt = getLong("interviewAt"),
+            favorite = getBoolean("favorite") ?: false
         )
     }
 

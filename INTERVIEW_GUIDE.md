@@ -1,11 +1,11 @@
 # Interview preparation
 
 ## 60-second demo
-1. Dashboard: "This shows where every application stands."
-2. Find jobs: search "android", tap Save.
-3. Applications: open it, change the status to Interview, save.
-4. Go back to the dashboard: the numbers updated by themselves (Room emits a Flow).
-5. Turn on airplane mode: your saved applications still work.
+1. Find jobs: tap a listing, read the preview, Save.
+2. Applications: open it, tap "Move to Applied".
+3. Schedule an interview for tomorrow and add it to the calendar.
+4. Dashboard: the chart, weekly goal and next interview have all updated.
+5. Tap "Move to Offer" for the confetti, then finish on the prep cards.
 
 ## Likely questions
 **Why MVVM?** The ViewModel survives configuration changes and holds no views, so its logic can be unit tested.
@@ -26,7 +26,27 @@
 
 **How does restore handle conflicts?** Records match on a stable `uid`; the newer `updatedAt` wins. See `planMerge`.
 
-**What would you improve?** Pagination and caching for the feed, Hilt for dependency injection, Room migrations before changing the schema, deletion sync, and release shrinking with R8.
+**What would you improve?** Caching more than one page with Room, Hilt for dependency injection, deletion sync, and release shrinking with R8.
+
+**Why WorkManager for reminders?** The work is deferrable and must survive the app closing or a reboot. Delivery time is approximate; an exact alarm would need a special permission.
+
+**How did you upgrade the database safely?** `MIGRATION_1_2` adds three columns, and `MigrationTest` checks that version 1 rows survive.
+
+**How does the chart work?** `DonutChartView` draws arcs in `onDraw` and a `ValueAnimator` grows them.
+
+**How does offline mode work?** `JobRepository` saves the first page to a cache file and returns it if the request fails. Your own applications are always in Room.
+
+**How does infinite scroll work?** The list asks for the next page near the end. The ViewModel ignores the call while a page is loading or when the API has no next link.
+
+**How does skill matching work?** A whole-word search over title, tags and description, so Java does not match JavaScript. It is keyword matching, not AI.
+
+**How are passwords protected?** Only a salted PBKDF2 hash is stored. This protects the stored value, but on-device accounts are not a substitute for server authentication, which is what the Firebase option provides.
+
+**How do you keep users' data apart?** `UserScopedRepository` switches to a separate database for whoever is signed in.
+
+**Why FileProvider?** Other apps cannot read private files, so it grants temporary access to one file.
+
+**Why no storage or camera permission?** The system pickers and camera app do that work and return only the chosen file.
 
 ## Debugging practice
 - Filter Logcat by `Lifecycle`, rotate the device and explain the order of callbacks.
@@ -36,4 +56,5 @@
 ## Resume bullets (use once you have run and understood the app)
 - Built a Kotlin job-application tracker (MVVM, Room, Retrofit, Navigation, Material 3).
 - Added optional Firebase authentication and Firestore backup with timestamp-based merge.
+- Added interview reminders with WorkManager, a custom animated chart and a Room migration.
 - Wrote unit and instrumented tests and set up GitHub Actions to build the APK.

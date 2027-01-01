@@ -17,8 +17,8 @@ android {
         applicationId = "com.hiretrack.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -50,6 +50,8 @@ dependencies {
     implementation(libs.material)
     implementation(libs.constraintlayout)
     implementation(libs.recyclerview)
+    implementation(libs.swiperefresh)
+    implementation(libs.work.runtime)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.savedstate)
     implementation(libs.lifecycle.runtime)

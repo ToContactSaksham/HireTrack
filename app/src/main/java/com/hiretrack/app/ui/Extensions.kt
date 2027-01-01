@@ -16,6 +16,8 @@ import com.hiretrack.app.R
 import com.hiretrack.app.domain.ApplicationStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
 
 /** Collects only while the Fragment's view is visible. */
 fun <T> Fragment.collectWhenStarted(flow: Flow<T>, action: (T) -> Unit) {
@@ -46,6 +48,18 @@ fun Context.launchSafely(intent: Intent) {
         Toast.makeText(this, R.string.no_app_found, Toast.LENGTH_SHORT).show()
     }
 }
+
+val ApplicationStatus.colorRes: Int
+    get() = when (this) {
+        ApplicationStatus.SAVED -> R.color.status_saved
+        ApplicationStatus.APPLIED -> R.color.status_applied
+        ApplicationStatus.INTERVIEW -> R.color.status_interview
+        ApplicationStatus.OFFER -> R.color.status_offer
+        ApplicationStatus.REJECTED -> R.color.status_rejected
+    }
+
+fun formatDateTime(millis: Long): String =
+    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(millis))
 
 val ApplicationStatus.labelRes: Int
     get() = when (this) {

@@ -103,6 +103,7 @@ class EditApplicationActivity : AppCompatActivity() {
                     FieldError.REQUIRED -> R.string.error_required
                     FieldError.INVALID_EMAIL -> R.string.error_email
                     FieldError.INVALID_URL -> R.string.error_url
+                    FieldError.WEAK_PASSWORD, FieldError.MISMATCH -> R.string.something_wrong
                 }
             )
         }
