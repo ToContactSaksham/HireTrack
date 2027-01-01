@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/nav_graph" app:startDestination="@id/dashboardFragment">
+    <fragment android:id="@+id/dashboardFragment" android:name="com.hiretrack.app.ui.dashboard.DashboardFragment" android:label="@string/title_dashboard" tools:layout="@layout/fragment_dashboard"></fragment>
+    <fragment android:id="@+id/applicationsFragment" android:name="com.hiretrack.app.ui.applications.ApplicationsFragment" android:label="@string/title_applications" tools:layout="@layout/fragment_applications">
+        <action android:id="@+id/action_applications_to_detail" app:destination="@id/detailFragment" />
+    </fragment>
+    <fragment android:id="@+id/detailFragment" android:name="com.hiretrack.app.ui.detail.DetailFragment" android:label="@string/title_detail" tools:layout="@layout/fragment_detail">
+        <argument android:name="applicationId" app:argType="long" />
+    </fragment>
+    <fragment android:id="@+id/jobsFragment" android:name="com.hiretrack.app.ui.jobs.JobsFragment" android:label="@string/title_jobs" tools:layout="@layout/fragment_jobs"></fragment>
+    <fragment android:id="@+id/accountFragment" android:name="com.hiretrack.app.ui.account.AccountFragment" android:label="@string/title_account" tools:layout="@layout/fragment_account"></fragment>
+</navigation>
