@@ -1,5 +1,6 @@
 package com.hiretrack.app.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -23,5 +24,9 @@ data class JobApplication(
     val status: ApplicationStatus = ApplicationStatus.SAVED,
     val updatedAt: Long = System.currentTimeMillis(),
     /** Set when the record came from the job feed; prevents saving the same job twice. */
-    val remoteSlug: String? = null
+    val remoteSlug: String? = null,
+    /** When the application was first submitted; drives the weekly goal. */
+    val appliedAt: Long? = null,
+    val interviewAt: Long? = null,
+    @ColumnInfo(defaultValue = "0") val favorite: Boolean = false
 )

@@ -17,7 +17,7 @@
         <TextView android:id="@+id/signedInAs" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleMedium" />
         <com.google.android.material.button.MaterialButton android:id="@+id/backupButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/backup" />
         <com.google.android.material.button.MaterialButton android:id="@+id/restoreButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/restore" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/signOutButton" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sign_out" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/signOutButton" android:visibility="gone" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sign_out" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/backup_note" android:textAppearance="?attr/textAppearanceBodySmall" />
         </LinearLayout>
     </LinearLayout>

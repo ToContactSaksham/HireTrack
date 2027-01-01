@@ -8,6 +8,7 @@ import com.hiretrack.app.data.repository.ApplicationRepository
 import com.hiretrack.app.domain.ApplicationStatus
 import com.hiretrack.app.domain.FormErrors
 import com.hiretrack.app.domain.Validator
+import com.hiretrack.app.domain.withStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -64,9 +65,7 @@ class EditViewModel(
             jobUrl = form.jobUrl.trim(),
             recruiterEmail = form.recruiterEmail.trim(),
             notes = form.notes.trim(),
-            status = form.status,
-            updatedAt = System.currentTimeMillis()
-        )
+        ).withStatus(form.status, System.currentTimeMillis())
         viewModelScope.launch {
             if (isNew) repository.add(item) else repository.update(item)
             _state.value = _state.value.copy(done = true)

@@ -5,11 +5,12 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
+import retrofit2.http.Query
 
 /** Free public job board API, no key required: https://www.arbeitnow.com/blog/job-board-api */
 interface JobApi {
     @GET("api/job-board-api")
-    suspend fun getJobs(): JobResponseDto
+    suspend fun getJobs(@Query("page") page: Int): JobResponseDto
 
     companion object {
         const val BASE_URL = "https://www.arbeitnow.com/"
